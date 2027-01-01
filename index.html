@@ -3,534 +3,438 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Figma Design Portfolio</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#0a0014 0%,#1a0a2e 50%,#0d0620 100%);min-height:100vh;color:#fff;overflow-x:hidden;}
-a{text-decoration:none;color:inherit;}
-
-/* HEADER */
-header{text-align:center;padding:60px 20px 40px;}
-.badge{display:inline-block;background:rgba(176,19,176,0.3);border:1px solid #b013b0;padding:8px 18px;border-radius:20px;font-size:0.8rem;color:#b013b0;margin-bottom:18px;letter-spacing:1px;text-transform:uppercase;}
-h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-2px;margin-bottom:10px;}
-h1 span{background:linear-gradient(135deg,#ff006e,#00f7ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.subtitle{color:#a0a0d0;font-size:1rem;margin-bottom:10px;}
-
-/* NAV */
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:0 20px 50px;}
-.nav-btn{padding:9px 22px;border:2px solid rgba(176,19,176,0.4);background:rgba(176,19,176,0.15);color:#a0a0d0;border-radius:25px;cursor:pointer;font-size:0.85rem;font-weight:500;transition:all 0.3s;}
-.nav-btn:hover,.nav-btn.active{background:linear-gradient(135deg,#b013b0,#00f7ff);color:#fff;border-color:#b013b0;transform:translateY(-2px);box-shadow:0 5px 20px rgba(176,19,176,0.4);}
-
-/* GRID */
-.container{max-width:1300px;margin:0 auto;padding:0 20px 80px;}
-.section-title{font-size:1.6rem;font-weight:700;margin-bottom:30px;padding-left:5px;border-left:4px solid #b013b0;padding-left:15px;}
-.section-title span{color:#00f7ff;}
-.projects-section{margin-bottom:70px;}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;}
-
-/* CARD */
-.card{background:linear-gradient(135deg,#1a1a3f,#0f0f2e);border-radius:16px;overflow:hidden;border:2px solid transparent;transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.35s;cursor:pointer;}
-.card:hover{transform:translateY(-12px);}
-
-.card.c-orange{border-color:#ff9900;} .card.c-orange:hover{box-shadow:0 20px 50px rgba(255,153,0,0.3);}
-.card.c-purple{border-color:#b013b0;} .card.c-purple:hover{box-shadow:0 20px 50px rgba(176,19,176,0.3);}
-.card.c-cyan{border-color:#00d9ff;}   .card.c-cyan:hover{box-shadow:0 20px 50px rgba(0,217,255,0.3);}
-.card.c-green{border-color:#00d084;}  .card.c-green:hover{box-shadow:0 20px 50px rgba(0,208,132,0.3);}
-.card.c-pink{border-color:#ff006e;}   .card.c-pink:hover{box-shadow:0 20px 50px rgba(255,0,110,0.3);}
-.card.c-red{border-color:#ff6b35;}    .card.c-red:hover{box-shadow:0 20px 50px rgba(255,107,53,0.3);}
-
-/* THUMB */
-.thumb{position:relative;height:200px;overflow:hidden;background:#0d0620;display:flex;align-items:center;justify-content:center;}
-.thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
-.card:hover .thumb img{transform:scale(1.06);}
-.thumb-count{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.2);padding:3px 10px;border-radius:12px;font-size:0.75rem;color:#ccc;}
-
-/* LIGHTBOX OVERLAY */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;}
-.overlay.open{display:flex;}
-.overlay-title{font-size:1.2rem;font-weight:700;margin-bottom:15px;color:#00f7ff;}
-.overlay-img{max-height:80vh;max-width:90vw;border-radius:12px;object-fit:contain;box-shadow:0 0 60px rgba(0,247,255,0.2);}
-.overlay-nav{display:flex;gap:15px;margin-top:18px;align-items:center;}
-.overlay-btn{background:rgba(176,19,176,0.4);border:1px solid #b013b0;color:#fff;padding:10px 22px;border-radius:20px;cursor:pointer;font-size:0.9rem;transition:all 0.3s;}
-.overlay-btn:hover{background:#b013b0;}
-.overlay-close{position:fixed;top:20px;right:25px;font-size:2rem;cursor:pointer;color:#fff;line-height:1;z-index:1001;}
-.overlay-counter{color:#a0a0d0;font-size:0.85rem;}
-
-/* INFO */
-.info{padding:20px;}
-.cat{display:inline-block;font-size:0.7rem;padding:4px 10px;background:rgba(176,19,176,0.25);border:1px solid #b013b0;border-radius:12px;color:#b013b0;text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:10px;}
-.info h3{font-size:1.2rem;font-weight:700;margin-bottom:8px;}
-.info p{color:#a0a0d0;font-size:0.88rem;line-height:1.6;}
-.screens-count{margin-top:10px;font-size:0.8rem;color:#00f7ff;}
-
-/* FOOTER */
-footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(176,19,176,0.2);color:#a0a0d0;font-size:0.85rem;}
-footer span{color:#b013b0;}
-
-@media(max-width:600px){
-  .grid{grid-template-columns:1fr;}
-  .thumb{height:180px;}
-}
-</style>
+<title>John Rey Iglesia — UI/UX Designer Portfolio</title>
+<meta name="description" content="Mobile App UI/UX Design Portfolio by John Rey Iglesia. Figma designs, prototypes, and case studies.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-  <div class="badge">✦ UI/UX Designer Portfolio</div>
-  <h1>My <span>Figma</span> Design Projects</h1>
-  <p class="subtitle">Mobile App & Web UI/UX Designs — Built with Figma</p>
-</header>
+<!-- LOADER -->
+<div id="loader"><div class="loader-ring"></div></div>
 
-<nav>
-  <button class="nav-btn active" onclick="scrollTo('#all')">All Projects</button>
-  <button class="nav-btn" onclick="scrollTo('#mobile')">Mobile Apps</button>
-  <button class="nav-btn" onclick="scrollTo('#web')">Web UI</button>
-  <button class="nav-btn" onclick="scrollTo('#other')">Others</button>
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">ZOUL<span>RED</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#process" class="nav-link">Process</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
-<div class="container">
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="hero-content reveal">
+    <div class="hero-badge">✦ UI/UX Designer &amp; Mobile App Designer</div>
+    <h1 class="hero-title">Designing Mobile<br><span class="grad-text">Experiences</span> That Feel<br>Simple &amp; Meaningful.</h1>
+    <p class="hero-sub">I'm <strong>John Rey Iglesia</strong>, a UI/UX Designer passionate about creating intuitive mobile application experiences through research, wireframing, prototyping, and thoughtful interface design.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View My Projects</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Projects</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">100+</span><span class="stat-label">Screens Designed</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">Figma</span><span class="stat-label">Primary Tool</span></div>
+    </div>
+  </div>
+  <div class="hero-preview reveal-right">
+    <div class="phone-mockup-row">
+      <div class="phone-frame phone-left">
+        <img src="Figma Design Capstone/splash.png" alt="AR App" loading="lazy">
+      </div>
+      <div class="phone-frame phone-center">
+        <img src="Figma Design Burger APP/Start Up.png" alt="Burger App" loading="lazy">
+      </div>
+      <div class="phone-frame phone-right">
+        <img src="Figma Design PetPatrol/🏠 Home Screen.png" alt="PetPatrol" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- MOBILE APPS -->
-  <div class="projects-section" id="mobile">
-    <h2 class="section-title">Mobile App <span>Designs</span></h2>
-    <div class="grid">
-
-      <!-- Burger App -->
-      <div class="card c-orange" onclick="openGallery('burger')">
-        <div class="thumb">
-          <img src="Figma Design Burger APP/Start Up.png" alt="Burger App">
-          <span class="thumb-count">25 screens</span>
-        </div>
-        <div class="info">
-          <span class="cat">Food & Delivery</span>
-          <h3>Burger Ordering App</h3>
-          <p>Full food ordering flow — menu, cart, payment & order tracking.</p>
-          <div class="screens-count">📱 25 screens</div>
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-label">About Me</div>
+        <h2 class="section-heading">Crafting Interfaces<br><span class="grad-text">People Love to Use</span></h2>
+        <p>I'm a UI/UX Designer specializing in mobile application design. I focus on creating user-centered digital experiences that are both visually compelling and functionally intuitive.</p>
+        <p>My design process is rooted in understanding real user needs — from initial research and wireframing to high-fidelity Figma prototypes ready for development.</p>
+        <div class="skills-grid">
+          <div class="skill-chip">Figma</div>
+          <div class="skill-chip">Wireframing</div>
+          <div class="skill-chip">Prototyping</div>
+          <div class="skill-chip">User Flows</div>
+          <div class="skill-chip">UX Research</div>
+          <div class="skill-chip">Mobile-First</div>
+          <div class="skill-chip">UI Design</div>
+          <div class="skill-chip">Usability Testing</div>
         </div>
       </div>
-
-      <!-- Capstone -->
-      <div class="card c-purple" onclick="openGallery('capstone')">
-        <div class="thumb">
-          <img src="Figma Design Capstone/splash.png" alt="Capstone">
-          <span class="thumb-count">26 screens</span>
-        </div>
-        <div class="info">
-          <span class="cat">Education / AR</span>
-          <h3>AR Learning App (Capstone)</h3>
-          <p>Augmented reality quiz & video learning platform with onboarding flow.</p>
-          <div class="screens-count">📱 26 screens</div>
-        </div>
-      </div>
-
-      <!-- G-Shock -->
-      <div class="card c-cyan" onclick="openGallery('gshock')">
-        <div class="thumb">
-          <img src="Figma Design Gshock/assets/HomeScreen.png" alt="G-Shock">
-          <span class="thumb-count">16 screens</span>
-        </div>
-        <div class="info">
-          <span class="cat">E-Commerce</span>
-          <h3>G-Shock Store App</h3>
-          <p>Watch e-commerce app with cart, favorites, search & PayPal checkout.</p>
-          <div class="screens-count">📱 16 screens</div>
-        </div>
-      </div>
-
-      <!-- Intern App -->
-      <div class="card c-green" onclick="openGallery('intern')">
-        <div class="thumb">
-          <img src="Figma Design Intern/HOME SCREEN.png" alt="Intern App">
-          <span class="thumb-count">26 screens</span>
-        </div>
-        <div class="info">
-          <span class="cat">Social / Productivity</span>
-          <h3>Intern Social App</h3>
-          <p>Onboarding, registration, feed, documents, chatbot & upload flows.</p>
-          <div class="screens-count">📱 26 screens</div>
+      <div class="about-tools reveal-right">
+        <div class="tools-card">
+          <div class="tools-section">
+            <div class="tools-label">Design Tools</div>
+            <div class="tools-list">
+              <span class="tool-item">🎨 Figma</span>
+              <span class="tool-item">🖌️ Adobe XD</span>
+              <span class="tool-item">✏️ Canva</span>
+              <span class="tool-item">🖼️ Photoshop</span>
+            </div>
+          </div>
+          <div class="tools-section">
+            <div class="tools-label">UX Skills</div>
+            <div class="tools-list">
+              <span class="tool-item">🔍 UX Research</span>
+              <span class="tool-item">🗺️ User Journey</span>
+              <span class="tool-item">📐 Wireframing</span>
+              <span class="tool-item">🧪 Usability Testing</span>
+            </div>
+          </div>
+          <div class="tools-section">
+            <div class="tools-label">Development</div>
+            <div class="tools-list">
+              <span class="tool-item">📱 Flutter</span>
+              <span class="tool-item">⚛️ React Native</span>
+              <span class="tool-item">🌐 HTML/CSS/JS</span>
+            </div>
+          </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <!-- Nike Store -->
-      <div class="card c-pink" onclick="openGallery('nike')">
-        <div class="thumb">
-          <img src="Figma Design Nike Store/NIKE.png" alt="Nike Store">
-          <span class="thumb-count">5 screens</span>
-        </div>
-        <div class="info">
-          <span class="cat">E-Commerce</span>
-          <h3>Nike Store App</h3>
-          <p>Minimal sneaker store UI with product preview screens.</p>
-          <div class="screens-count">📱 5 screens</div>
-        </div>
-      </div>
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Featured Work</div>
+      <h2 class="section-heading">Mobile App <span class="grad-text">Design Projects</span></h2>
+      <p class="section-desc">Click any project to browse all screens in a full lightbox gallery.</p>
+    </div>
 
-      <!-- PetPatrol -->
-      <div class="card c-red" onclick="openGallery('petpatrol')">
-        <div class="thumb">
-          <img src="Figma Design PetPatrol/🏠 Home Screen.png" alt="PetPatrol">
-          <span class="thumb-count">9 screens</span>
-        </div>
-        <div class="info">
-          <span class="cat">Pet / E-Commerce</span>
-          <h3>PetPatrol App</h3>
-          <p>Pet supply store with wishlist, cart, checkout & order success flow.</p>
-          <div class="screens-count">📱 9 screens</div>
-        </div>
-      </div>
+    <!-- FILTER TABS -->
+    <div class="filter-tabs reveal">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+      <button class="filter-btn" data-filter="education">Education</button>
+      <button class="filter-btn" data-filter="booking">Booking</button>
+      <button class="filter-btn" data-filter="social">Social</button>
+      <button class="filter-btn" data-filter="web">Web UI</button>
+    </div>
 
-      <!-- UrdaGo -->
-      <div class="card c-cyan" onclick="openGallery('urdago')">
-        <div class="thumb">
-          <img src="Figma Design UrdaGo/1. Splash Screen.png" alt="UrdaGo">
-          <span class="thumb-count">6 screens</span>
-        </div>
-        <div class="info">
-          <span class="cat">Ride Booking</span>
-          <h3>UrdaGo Ride App</h3>
-          <p>Ride-hailing app with onboarding, transparent fare & passenger home.</p>
-          <div class="screens-count">📱 6 screens</div>
-        </div>
-      </div>
+    <div class="projects-grid" id="projectsGrid">
 
-      <!-- Victory Booking -->
-      <div class="card c-orange" onclick="openGallery('victory')">
-        <div class="thumb">
-          <img src="Figma Design Victory  Booking App/HOMEPAGE.png" alt="Victory Booking">
-          <span class="thumb-count">5 screens</span>
+      <!-- NIKE -->
+      <article class="pcard reveal" data-cat="ecommerce" onclick="openGallery('nike')">
+        <div class="pcard-thumb">
+          <img src="Figma Design Nike Store/NIKE.png" alt="Nike Store App" loading="lazy">
+          <div class="pcard-overlay">
+            <span class="pcard-cta">View Screens →</span>
+          </div>
+          <div class="pcard-screens">5 screens</div>
         </div>
-        <div class="info">
-          <span class="cat">Travel / Booking</span>
-          <h3>Victory Booking App</h3>
-          <p>Bus/travel booking app with login, homepage & passenger count screens.</p>
-          <div class="screens-count">📱 5 screens</div>
+        <div class="pcard-body">
+          <div class="pcard-top">
+            <span class="pcard-cat cat-ecommerce">E-Commerce</span>
+            <span class="pcard-tool">Figma</span>
+          </div>
+          <h3 class="pcard-title">Nike Store App</h3>
+          <p class="pcard-desc">Minimal sneaker store UI — product browsing, preview, and selection screens.</p>
         </div>
-      </div>
+      </article>
 
-      <!-- Inventra -->
-      <div class="card c-purple" onclick="openGallery('inventra')">
-        <div class="thumb">
-          <img src="Figma Inventra APP/a1.jpg" alt="Inventra">
-          <span class="thumb-count">5 screens</span>
+      <!-- G-SHOCK -->
+      <article class="pcard reveal" data-cat="ecommerce" onclick="openGallery('gshock')">
+        <div class="pcard-thumb">
+          <img src="Figma Design Gshock/assets/HomeScreen.png" alt="G-Shock Store App" loading="lazy">
+          <div class="pcard-overlay"><span class="pcard-cta">View Screens →</span></div>
+          <div class="pcard-screens">19 screens</div>
         </div>
-        <div class="info">
-          <span class="cat">Inventory</span>
-          <h3>Inventra App</h3>
-          <p>Inventory management mobile app UI design.</p>
-          <div class="screens-count">📱 5 screens</div>
+        <div class="pcard-body">
+          <div class="pcard-top">
+            <span class="pcard-cat cat-ecommerce">E-Commerce</span>
+            <span class="pcard-tool">Figma</span>
+          </div>
+          <h3 class="pcard-title">G-Shock Store App</h3>
+          <p class="pcard-desc">Premium watch e-commerce with cart, favorites, search &amp; PayPal checkout.</p>
         </div>
-      </div>
+      </article>
+
+      <!-- CAPSTONE / AR -->
+      <article class="pcard reveal pcard-featured" data-cat="education" onclick="openGallery('capstone')">
+        <div class="pcard-thumb">
+          <img src="Figma Design Capstone/AR HOME.png" alt="AR Learning App" loading="lazy">
+          <div class="pcard-overlay"><span class="pcard-cta">View Screens →</span></div>
+          <div class="pcard-screens">26 screens</div>
+          <div class="pcard-badge-feat">Capstone</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-top">
+            <span class="pcard-cat cat-education">Education / AR</span>
+            <span class="pcard-tool">Figma</span>
+          </div>
+          <h3 class="pcard-title">Bahay Kubo AR Learning App</h3>
+          <p class="pcard-desc">AR-powered educational app with quizzes, video lessons, and interactive learning for Filipino students.</p>
+        </div>
+      </article>
+
+      <!-- VICTORY LINER -->
+      <article class="pcard reveal" data-cat="booking" onclick="openGallery('victory')">
+        <div class="pcard-thumb">
+          <img src="Figma Design Victory  Booking App/HOMEPAGE.png" alt="Victory Liner Booking" loading="lazy">
+          <div class="pcard-overlay"><span class="pcard-cta">View Screens →</span></div>
+          <div class="pcard-screens">5 screens</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-top">
+            <span class="pcard-cat cat-booking">Travel / Booking</span>
+            <span class="pcard-tool">Figma</span>
+          </div>
+          <h3 class="pcard-title">Victory Liner Booking App</h3>
+          <p class="pcard-desc">Bus travel booking — destination search, trip selection &amp; passenger management.</p>
+        </div>
+      </article>
+
+      <!-- URDAGO -->
+      <article class="pcard reveal" data-cat="booking" onclick="openGallery('urdago')">
+        <div class="pcard-thumb">
+          <img src="Figma Design UrdaGo/1. Splash Screen.png" alt="UrdaGo Ride App" loading="lazy">
+          <div class="pcard-overlay"><span class="pcard-cta">View Screens →</span></div>
+          <div class="pcard-screens">6 screens</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-top">
+            <span class="pcard-cat cat-booking">Ride Booking</span>
+            <span class="pcard-tool">Figma</span>
+          </div>
+          <h3 class="pcard-title">UrdaGo Ride App</h3>
+          <p class="pcard-desc">Ride-hailing app with onboarding, transparent fare display &amp; passenger home.</p>
+        </div>
+      </article>
+
+      <!-- INTERN / PANDANCHIAN -->
+      <article class="pcard reveal" data-cat="social" onclick="openGallery('intern')">
+        <div class="pcard-thumb">
+          <img src="Figma Design Intern/HOME SCREEN.png" alt="Pandanchian App" loading="lazy">
+          <div class="pcard-overlay"><span class="pcard-cta">View Screens →</span></div>
+          <div class="pcard-screens">26 screens</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-top">
+            <span class="pcard-cat cat-social">Social / Productivity</span>
+            <span class="pcard-tool">Figma</span>
+          </div>
+          <h3 class="pcard-title">Pandanchian App</h3>
+          <p class="pcard-desc">Document management, feed, chatbot, onboarding &amp; upload flows for local operations.</p>
+        </div>
+      </article>
+
+      <!-- PETPATROL -->
+      <article class="pcard reveal" data-cat="ecommerce" onclick="openGallery('petpatrol')">
+        <div class="pcard-thumb">
+          <img src="Figma Design PetPatrol/🏠 Home Screen.png" alt="PetPatrol App" loading="lazy">
+          <div class="pcard-overlay"><span class="pcard-cta">View Screens →</span></div>
+          <div class="pcard-screens">9 screens</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-top">
+            <span class="pcard-cat cat-ecommerce">Pet / E-Commerce</span>
+            <span class="pcard-tool">Figma</span>
+          </div>
+          <h3 class="pcard-title">PetPatrol App</h3>
+          <p class="pcard-desc">Pet supply store with wishlist, cart, checkout &amp; order success flow.</p>
+        </div>
+      </article>
+
+      <!-- BURGER APP -->
+      <article class="pcard reveal" data-cat="ecommerce" onclick="openGallery('burger')">
+        <div class="pcard-thumb">
+          <img src="Figma Design Burger APP/Start Up.png" alt="Burger Ordering App" loading="lazy">
+          <div class="pcard-overlay"><span class="pcard-cta">View Screens →</span></div>
+          <div class="pcard-screens">25 screens</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-top">
+            <span class="pcard-cat cat-ecommerce">Food &amp; Delivery</span>
+            <span class="pcard-tool">Figma</span>
+          </div>
+          <h3 class="pcard-title">Burger Ordering App</h3>
+          <p class="pcard-desc">Full food ordering flow — menu, cart, payment &amp; real-time order tracking.</p>
+        </div>
+      </article>
+
+      <!-- INVENTRA -->
+      <article class="pcard reveal" data-cat="social" onclick="openGallery('inventra')">
+        <div class="pcard-thumb">
+          <img src="Figma Inventra APP/a1.jpg" alt="Inventra App" loading="lazy">
+          <div class="pcard-overlay"><span class="pcard-cta">View Screens →</span></div>
+          <div class="pcard-screens">5 screens</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-top">
+            <span class="pcard-cat cat-social">Inventory</span>
+            <span class="pcard-tool">Figma</span>
+          </div>
+          <h3 class="pcard-title">Inventra App</h3>
+          <p class="pcard-desc">Inventory management mobile app UI with clean dashboard design.</p>
+        </div>
+      </article>
+
+      <!-- WEB UI -->
+      <article class="pcard reveal pcard-wide" data-cat="web" onclick="openGallery('webui')">
+        <div class="pcard-thumb">
+          <img src="Figma Design Web Random UI/Web.png" alt="Web UI Collection" loading="lazy">
+          <div class="pcard-overlay"><span class="pcard-cta">View Screens →</span></div>
+          <div class="pcard-screens">40+ screens</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-top">
+            <span class="pcard-cat cat-web">Web Design</span>
+            <span class="pcard-tool">Figma</span>
+          </div>
+          <h3 class="pcard-title">Web UI Design Collection</h3>
+          <p class="pcard-desc">Various web UI explorations — burger site, dashboards, landing pages &amp; more.</p>
+        </div>
+      </article>
 
     </div>
   </div>
+</section>
 
-  <!-- WEB UI -->
-  <div class="projects-section" id="web">
-    <h2 class="section-title">Web UI <span>Designs</span></h2>
-    <div class="grid">
-
-      <div class="card c-pink" onclick="openGallery('webui')">
-        <div class="thumb">
-          <img src="Figma Design Web Random UI/Web.png" alt="Web UI">
-          <span class="thumb-count">30+ screens</span>
-        </div>
-        <div class="info">
-          <span class="cat">Web Design</span>
-          <h3>Random Web UI Collection</h3>
-          <p>Various web UI explorations — burger site, dashboards, landing pages & more.</p>
-          <div class="screens-count">🖥️ 30+ screens</div>
-        </div>
+<!-- DESIGN PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">How I Work</div>
+      <h2 class="section-heading">My Design <span class="grad-text">Process</span></h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <div class="step-icon">🔍</div>
+        <h3>Research</h3>
+        <p>Understand the problem, target users, and project requirements through discovery.</p>
       </div>
-
+      <div class="process-connector"></div>
+      <div class="process-step reveal">
+        <div class="step-num">02</div>
+        <div class="step-icon">📋</div>
+        <h3>Planning</h3>
+        <p>Organize information, identify user needs, and establish the application structure.</p>
+      </div>
+      <div class="process-connector"></div>
+      <div class="process-step reveal">
+        <div class="step-num">03</div>
+        <div class="step-icon">🗺️</div>
+        <h3>User Flow</h3>
+        <p>Map the user's journey and interactions throughout the application screens.</p>
+      </div>
+      <div class="process-connector"></div>
+      <div class="process-step reveal">
+        <div class="step-num">04</div>
+        <div class="step-icon">📐</div>
+        <h3>Wireframing</h3>
+        <p>Create initial layouts and establish the structure of each screen.</p>
+      </div>
+      <div class="process-connector"></div>
+      <div class="process-step reveal">
+        <div class="step-num">05</div>
+        <div class="step-icon">🎨</div>
+        <h3>UI Design</h3>
+        <p>Develop the visual interface — typography, colors, components, and design system.</p>
+      </div>
+      <div class="process-connector"></div>
+      <div class="process-step reveal">
+        <div class="step-num">06</div>
+        <div class="step-icon">⚡</div>
+        <h3>Prototyping</h3>
+        <p>Connect screens and create interactive user experiences in Figma.</p>
+      </div>
+      <div class="process-connector"></div>
+      <div class="process-step reveal">
+        <div class="step-num">07</div>
+        <div class="step-icon">✅</div>
+        <h3>Evaluation</h3>
+        <p>Review usability, consistency, responsiveness, and overall design quality.</p>
+      </div>
     </div>
   </div>
+</section>
 
-</div>
-
-<!-- LIGHTBOX -->
-<div class="overlay" id="overlay">
-  <span class="overlay-close" onclick="closeGallery()">✕</span>
-  <div class="overlay-title" id="overlay-title"></div>
-  <img class="overlay-img" id="overlay-img" src="" alt="">
-  <div class="overlay-nav">
-    <button class="overlay-btn" onclick="prevImg()">← Prev</button>
-    <span class="overlay-counter" id="overlay-counter"></span>
-    <button class="overlay-btn" onclick="nextImg()">Next →</button>
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-heading">Have a project in mind?<br><span class="grad-text">Let's create something meaningful together.</span></h2>
+      <p class="contact-sub">I'm open to freelance projects, collaborations, and full-time opportunities in UI/UX design.</p>
+      <div class="contact-links">
+        <a href="mailto:johnreyiglesia@email.com" class="contact-link">
+          <span class="contact-icon">✉️</span>
+          <span>johnreyiglesia@email.com</span>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-icon">💼</span>
+          <span>LinkedIn Profile</span>
+        </a>
+        <a href="https://figma.com" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-icon">🎨</span>
+          <span>Figma Portfolio</span>
+        </a>
+      </div>
+      <a href="mailto:johnreyiglesia@email.com" class="btn btn-primary btn-lg">Send Me a Message</a>
+    </div>
   </div>
-</div>
+</section>
 
-<footer>
-  <p>Designed with ❤️ using <span>Figma</span> · UI/UX Portfolio</p>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">ZOUL<span>RED</span></div>
+      <p class="footer-copy">© 2025 John Rey Iglesia · UI/UX Designer · Built with Figma &amp; Code</p>
+      <div class="footer-back">
+        <a href="#home" class="back-top">↑ Back to Top</a>
+      </div>
+    </div>
+  </div>
 </footer>
 
-<script>
-const galleries = {
-  burger: {
-    title: 'Burger Ordering App',
-    imgs: [
-      'Figma Design Burger APP/Start Up.png',
-      'Figma Design Burger APP/Start Up 2.png',
-      'Figma Design Burger APP/Start Up 3.png',
-      'Figma Design Burger APP/Menu 1.png',
-      'Figma Design Burger APP/Menu 2.png',
-      'Figma Design Burger APP/Menu 2 (1).png',
-      'Figma Design Burger APP/Menu 3.png',
-      'Figma Design Burger APP/ORDER 1.png',
-      'Figma Design Burger APP/ORDER 1 (1).png',
-      'Figma Design Burger APP/ORDER 2.png',
-      'Figma Design Burger APP/ORDER 3.png',
-      'Figma Design Burger APP/ORDER 4.png',
-      'Figma Design Burger APP/ORDER5.png',
-      'Figma Design Burger APP/ORDER 6.png',
-      'Figma Design Burger APP/ORDER 7.png',
-      'Figma Design Burger APP/ORDER 8.png',
-      'Figma Design Burger APP/ORDER 9.png',
-      'Figma Design Burger APP/ORDER 10.png',
-      'Figma Design Burger APP/ORDER 11.png',
-      'Figma Design Burger APP/ORDER 12.png',
-      'Figma Design Burger APP/ORDER 13.png',
-      'Figma Design Burger APP/PAYMENT.png',
-      'Figma Design Burger APP/PAYMENT DONE.png',
-      'Figma Design Burger APP/TRACK ORDER.png',
-      'Figma Design Burger APP/TRACKER ORDER 2.png'
-    ]
-  },
-  capstone: {
-    title: 'AR Learning App (Capstone)',
-    imgs: [
-      'Figma Design Capstone/splash.png',
-      'Figma Design Capstone/Loading.png',
-      'Figma Design Capstone/Login.png',
-      'Figma Design Capstone/Register.png',
-      'Figma Design Capstone/AR HOME.png',
-      'Figma Design Capstone/Notif.png',
-      'Figma Design Capstone/Video Selection.png',
-      'Figma Design Capstone/Video 1.png',
-      'Figma Design Capstone/Video 2.png',
-      'Figma Design Capstone/Video 3.png',
-      'Figma Design Capstone/Video 4.png',
-      'Figma Design Capstone/Quiz Select.png',
-      'Figma Design Capstone/Quiz Select 2.png',
-      'Figma Design Capstone/Q1.png',
-      'Figma Design Capstone/QUIZ 21.png',
-      'Figma Design Capstone/QUIZ 22.png',
-      'Figma Design Capstone/QUIZ 23.png',
-      'Figma Design Capstone/QUIZ 24.png',
-      'Figma Design Capstone/QUIZ 25.png',
-      'Figma Design Capstone/QUIZ 26.png',
-      'Figma Design Capstone/QUIZ 27.png',
-      'Figma Design Capstone/QUIZ 28.png',
-      'Figma Design Capstone/QUIZ 29.png',
-      'Figma Design Capstone/QUIZ 30.png',
-      'Figma Design Capstone/quizdone 1.png'
-    ]
-  },
-  gshock: {
-    title: 'G-Shock Store App',
-    imgs: [
-      'Figma Design Gshock/assets/HomeScreen.png',
-      'Figma Design Gshock/assets/LOG IN.png',
-      'Figma Design Gshock/assets/SEARCH BAR.png',
-      'Figma Design Gshock/assets/TOGGLE MENU.png',
-      'Figma Design Gshock/assets/FAVORITE.png',
-      'Figma Design Gshock/assets/AddtoCART1.png',
-      'Figma Design Gshock/assets/G-SHOCK CART2.png',
-      'Figma Design Gshock/assets/G-SHOCK CART3.png',
-      'Figma Design Gshock/assets/G-SHOCK CART4.png',
-      'Figma Design Gshock/assets/G-SHOCK CART5.png',
-      'Figma Design Gshock/assets/G-SHOCK CART6.png',
-      'Figma Design Gshock/assets/PAYPAL.png',
-      'Figma Design Gshock/assets/COTACT.png',
-      'Figma Design Gshock/assets/COTACT (1).png',
-      'Figma Design Gshock/assets/COTACT (2).png',
-      'Figma Design Gshock/assets/COTACT (3).png',
-      'Figma Design Gshock/assets/COTACT (4).png',
-      'Figma Design Gshock/assets/COTACT (5).png',
-      'Figma Design Gshock/assets/COTACT (6).png'
-    ]
-  },
-  intern: {
-    title: 'Intern Social App',
-    imgs: [
-      'Figma Design Intern/ON BOARDING.png',
-      'Figma Design Intern/ON BOARDING 2.png',
-      'Figma Design Intern/ON BOARDING 3.png',
-      'Figma Design Intern/LOGIN.png',
-      'Figma Design Intern/REGISTER FLOW 2.png',
-      'Figma Design Intern/REGISTER FLOW 3.png',
-      'Figma Design Intern/REGISTER FLOW  4.png',
-      'Figma Design Intern/REGISTER FLOW 8.png',
-      'Figma Design Intern/REGISTER CATEGORY.png',
-      'Figma Design Intern/REGISTER CATEGORY (1).png',
-      'Figma Design Intern/REGISTER CATEGORY (2).png',
-      'Figma Design Intern/Done Register.png',
-      'Figma Design Intern/HOME SCREEN.png',
-      'Figma Design Intern/HOME.png',
-      'Figma Design Intern/FEED.png',
-      'Figma Design Intern/Board.png',
-      'Figma Design Intern/DOCS.png',
-      'Figma Design Intern/DOCUMENTS.png',
-      'Figma Design Intern/MENU BAR.png',
-      'Figma Design Intern/MENU UPLOAD.png',
-      'Figma Design Intern/Post Upload.png',
-      'Figma Design Intern/TAKE PHOTO.png',
-      'Figma Design Intern/UPLOAD VERIFY.png',
-      'Figma Design Intern/Component Bot.png',
-      'Figma Design Intern/Component Chat  bot.png',
-      'Figma Design Intern/MENU BOT SET.png'
-    ]
-  },
-  nike: {
-    title: 'Nike Store App',
-    imgs: [
-      'Figma Design Nike Store/NIKE.png',
-      'Figma Design Nike Store/Preview Shoes 1.png',
-      'Figma Design Nike Store/Preview Shoes 2.png',
-      'Figma Design Nike Store/Preview Shoes 3.png',
-      'Figma Design Nike Store/Preview Shoes 4.png'
-    ]
-  },
-  petpatrol: {
-    title: 'PetPatrol App',
-    imgs: [
-      'Figma Design PetPatrol/🏠 Home Screen.png',
-      'Figma Design PetPatrol/🏷️ Categories.png',
-      'Figma Design PetPatrol/📦 Product Detail.png',
-      'Figma Design PetPatrol/❤️ Wishlist.png',
-      'Figma Design PetPatrol/🛒 Cart.png',
-      'Figma Design PetPatrol/💳 Checkout.png',
-      'Figma Design PetPatrol/✅ Order Success.png',
-      'Figma Design PetPatrol/👤 Profile.png',
-      'Figma Design PetPatrol/💬 Support.png'
-    ]
-  },
-  urdago: {
-    title: 'UrdaGo Ride App',
-    imgs: [
-      'Figma Design UrdaGo/1. Splash Screen.png',
-      'Figma Design UrdaGo/2. Onboarding – Book a Ride.png',
-      'Figma Design UrdaGo/3. Onboarding – Transparent Fare.png',
-      'Figma Design UrdaGo/4. Login Screen.png',
-      'Figma Design UrdaGo/5. Passenger Home.png',
-      'Figma Design UrdaGo/SS.png'
-    ]
-  },
-  victory: {
-    title: 'Victory Booking App',
-    imgs: [
-      'Figma Design Victory  Booking App/HOMEPAGE.png',
-      'Figma Design Victory  Booking App/LOGIN.png',
-      'Figma Design Victory  Booking App/BOOKING PLACE.png',
-      'Figma Design Victory  Booking App/PASSENGERS COUNT.png',
-      'Figma Design Victory  Booking App/MENU BAR.png'
-    ]
-  },
-  inventra: {
-    title: 'Inventra App',
-    imgs: [
-      'Figma Inventra APP/a1.jpg',
-      'Figma Inventra APP/a2.jpg',
-      'Figma Inventra APP/a3.jpg',
-      'Figma Inventra APP/a4.jpg',
-      'Figma Inventra APP/a5.jpg'
-    ]
-  },
-  webui: {
-    title: 'Web UI Collection',
-    imgs: [
-      'Figma Design Web Random UI/Web.png',
-      'Figma Design Web Random UI/web1.png',
-      'Figma Design Web Random UI/web2.png',
-      'Figma Design Web Random UI/Burger webpage.png',
-      'Figma Design Web Random UI/Burger webpage 1.png',
-      'Figma Design Web Random UI/Burger About section.png',
-      'Figma Design Web Random UI/Burger About section 1.png',
-      'Figma Design Web Random UI/Burger About section 11.png',
-      'Figma Design Web Random UI/Frame 2.png',
-      'Figma Design Web Random UI/1.png',
-      'Figma Design Web Random UI/h1.png',
-      'Figma Design Web Random UI/H2.png',
-      'Figma Design Web Random UI/H3.png',
-      'Figma Design Web Random UI/H4.png',
-      'Figma Design Web Random UI/H5.png',
-      'Figma Design Web Random UI/H6.png',
-      'Figma Design Web Random UI/H7.png',
-      'Figma Design Web Random UI/H8.png',
-      'Figma Design Web Random UI/H9.png',
-      'Figma Design Web Random UI/H10.png',
-      'Figma Design Web Random UI/H11.png',
-      'Figma Design Web Random UI/H12.png',
-      'Figma Design Web Random UI/H13.png',
-      'Figma Design Web Random UI/H14.png',
-      'Figma Design Web Random UI/H15.png',
-      'Figma Design Web Random UI/s1 1.png',
-      'Figma Design Web Random UI/s2 1.png',
-      'Figma Design Web Random UI/s3 1.png',
-      'Figma Design Web Random UI/s4 1.png',
-      'Figma Design Web Random UI/s5 1.png',
-      'Figma Design Web Random UI/W2 1.png',
-      'Figma Design Web Random UI/W3 1.png',
-      'Figma Design Web Random UI/w4 1.png',
-      'Figma Design Web Random UI/w5 1.png',
-      'Figma Design Web Random UI/w6 1.png',
-      'Figma Design Web Random UI/b45 1.png',
-      'Figma Design Web Random UI/SS3.png',
-      'Figma Design Web Random UI/SS4.png',
-      'Figma Design Web Random UI/img1.png',
-      'Figma Design Web Random UI/hd.png',
-      'Figma Design Web Random UI/hd (1).png'
-    ]
-  }
-};
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image gallery">
+  <button class="lb-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+  <button class="lb-arrow lb-prev" onclick="prevImg()" aria-label="Previous">&#8592;</button>
+  <button class="lb-arrow lb-next" onclick="nextImg()" aria-label="Next">&#8594;</button>
+  <div class="lb-content">
+    <div class="lb-header">
+      <span class="lb-title" id="lbTitle"></span>
+      <span class="lb-counter" id="lbCounter"></span>
+    </div>
+    <div class="lb-img-wrap">
+      <img class="lb-img" id="lbImg" src="" alt="">
+    </div>
+    <div class="lb-thumbs" id="lbThumbs"></div>
+  </div>
+</div>
 
-let current = { key: '', idx: 0 };
-
-function openGallery(key) {
-  current = { key, idx: 0 };
-  showImg();
-  document.getElementById('overlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeGallery() {
-  document.getElementById('overlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-function showImg() {
-  const g = galleries[current.key];
-  document.getElementById('overlay-title').textContent = g.title;
-  document.getElementById('overlay-img').src = g.imgs[current.idx];
-  document.getElementById('overlay-counter').textContent = (current.idx + 1) + ' / ' + g.imgs.length;
-}
-
-function nextImg() {
-  const g = galleries[current.key];
-  current.idx = (current.idx + 1) % g.imgs.length;
-  showImg();
-}
-
-function prevImg() {
-  const g = galleries[current.key];
-  current.idx = (current.idx - 1 + g.imgs.length) % g.imgs.length;
-  showImg();
-}
-
-document.getElementById('overlay').addEventListener('click', function(e) {
-  if (e.target === this) closeGallery();
-});
-
-document.addEventListener('keydown', function(e) {
-  if (!document.getElementById('overlay').classList.contains('open')) return;
-  if (e.key === 'ArrowRight') nextImg();
-  if (e.key === 'ArrowLeft') prevImg();
-  if (e.key === 'Escape') closeGallery();
-});
-
-function scrollTo(id) {
-  document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>
