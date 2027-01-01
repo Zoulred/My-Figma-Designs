@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+PRODID:-//Google Inc//Google Calendar 70.9054//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:REQUEST
+BEGIN:VTIMEZONE
+TZID:Asia/Manila
+X-LIC-LOCATION:Asia/Manila
+BEGIN:STANDARD
+TZOFFSETFROM:+0800
+TZOFFSETTO:+0800
+TZNAME:GMT+8
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+DTSTART;TZID=Asia/Manila:20260703T140000
+DTEND;TZID=Asia/Manila:20260703T143000
+DTSTAMP:20260702T051520Z
+ORGANIZER;CN=Min Abag:mailto:min@advicerevolution.com.au
+UID:g5fas62plomp0to8cqtnu6rdjg@google.com
+ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=ACCEPTED;RSVP=TRUE
+ ;CN=Min Abag;X-NUM-GUESTS=0:mailto:min@advicerevolution.com.au
+ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=
+ TRUE;CN=johnreyiglesia07@gmail.com;X-NUM-GUESTS=0:mailto:johnreyiglesia07@g
+ mail.com
+X-GOOGLE-CONFERENCE:https://meet.google.com/bqg-mxub-edc
+X-MICROSOFT-CDO-OWNERAPPTID:1538465485
+CREATED:20260702T051503Z
+DESCRIPTION:Event Name\nInitial Interview | Elemnta\n\nDear Candidate\,\n\n
+ \nWe are looking forward to our scheduled interview at Elemnta.\n\n\nThis i
+ nitial conversation is designed for us to get to know you better. We’re exc
+ ited to hear about your technical journey\, your career goals\, and your ex
+ pectations to ensure this role is a great mutual fit.\n\n\nTo help you prep
+ are and get a feel for our mission\, we recommend reviewing our website: <a
+  href="https://calendly.com/url?q=https%3A%2F%2Fwww.elemnta.com%2F&amp\;use
+ r_uuid=92748af8-d755-473f-9e44-b53e7f420807&amp\;stage=0&amp\;hmac=cf41bb19
+ b552f289260cd75ace64581025c6fb7f426e56a70e8e71d4b70a6906">https://www.elemn
+ ta.com/</a> (https://calendly.com/url?q=https%3A%2F%2Fwww.elemnta.com%2F&am
+ p\;user_uuid=92748af8-d755-473f-9e44-b53e7f420807&amp\;stage=0&amp\;hmac=cf
+ 41bb19b552f289260cd75ace64581025c6fb7f426e56a70e8e71d4b70a6906)  (https://c
+ alendly.com/url?q=https%3A%2F%2Fwww.elemnta.com%2F&amp\;user_uuid=92748af8-
+ d755-473f-9e44-b53e7f420807&amp\;stage=0&amp\;hmac=cf41bb19b552f289260cd75a
+ ce64581025c6fb7f426e56a70e8e71d4b70a6906)\n\n\nImportant Notes:\n\n* Video 
+ On: Please ensure your camera is turned on for the duration of the call.\n*
+  Punctuality: To respect everyone's schedule\, please arrive on time. Candi
+ dates who are more than 10 minutes late without prior notice will unfortuna
+ tely be marked as a "No Show\," and the interview will be canceled.\n\n\nWe
+ ’re excited to meet you soon!\n\nLocation: This is a Google Meet web confer
+ ence.\nYou can join this meeting from your computer\, tablet\, or smartphon
+ e.\nhttps://calendly.com/events/66f1db4a-5ca7-47de-9845-739bb11fb039/google
+ _meet\n\nPlease indicate the position you're applying for. : Associate UX D
+ esigner\n\nNeed to make changes to this event?\nCancel: https://calendly.co
+ m/cancellations/3cf42ce4-1527-40b4-b695-c94b042a785a\nReschedule: https://c
+ alendly.com/reschedulings/3cf42ce4-1527-40b4-b695-c94b042a785a\n\nPowered b
+ y Calendly.com\n\n\n-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~
+ :~:~:~:~:~:~:~:~:~:~:~:~::~:~::-\nJoin with Google Meet: https://meet.googl
+ e.com/bqg-mxub-edc\nOr dial: (US) +1 541-583-0299 PIN: 640679977#\nMore pho
+ ne numbers: https://tel.meet/bqg-mxub-edc?pin=8172060120466&hs=7\n\nLearn m
+ ore about Meet at: https://support.google.com/a/users/answer/9282720\n\nPle
+ ase do not edit this section.\n-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:
+ ~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-
+LAST-MODIFIED:20260702T051516Z
+LOCATION:Google Meet (instructions in description)\; https://meet.google.co
+ m/bqg-mxub-edc
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:John Rey Iglesia and Min Abag
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
