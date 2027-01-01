@@ -1,785 +1,536 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Figma Design Portfolio - UI/UX Designer</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0a0014 0%, #1a0a2e 50%, #0d0620 100%);
-            min-height: 100vh;
-            padding: 40px 20px;
-            color: #fff;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-
-        /* HEADER */
-        .header-top {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .designer-badge {
-            display: inline-block;
-            background: rgba(176, 19, 176, 0.3);
-            border: 1px solid #b013b0;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            color: #b013b0;
-            margin-bottom: 20px;
-            transition: all 0.4s ease;
-        }
-
-        .designer-badge:hover {
-            background: rgba(176, 19, 176, 0.6);
-            box-shadow: 0 0 15px rgba(176, 19, 176, 0.4);
-        }
-
-        .main-title {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-            letter-spacing: -2px;
-        }
-
-        .main-title span {
-            background: linear-gradient(135deg, #ff006e, #00f7ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .subtitle {
-            font-size: 1.1rem;
-            color: #a0a0d0;
-            margin-bottom: 40px;
-        }
-
-        /* NAVIGATION */
-        .nav-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 50px;
-            flex-wrap: wrap;
-        }
-
-        .nav-tab {
-            padding: 10px 25px;
-            border: 2px solid transparent;
-            background: rgba(176, 19, 176, 0.2);
-            color: #a0a0d0;
-            border-radius: 25px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: all 0.4s ease;
-        }
-
-        .nav-tab:first-child {
-            background: linear-gradient(135deg, #b013b0, #00f7ff);
-            color: #fff;
-            border-color: #b013b0;
-        }
-
-        .nav-tab:hover {
-            background: linear-gradient(135deg, #ff006e, #b013b0);
-            color: #fff;
-            border-color: #ff006e;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(255, 0, 110, 0.3);
-        }
-
-        /* PROJECTS GRID */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 35px;
-            margin-bottom: 60px;
-        }
-
-        .project-card {
-            background: linear-gradient(135deg, #1a1a3f 0%, #0f0f2e 100%);
-            border-radius: 15px;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            cursor: pointer;
-            border: 2px solid transparent;
-            position: relative;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 247, 255, 0.1), transparent);
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        .project-card:hover::before {
-            opacity: 1;
-        }
-
-        .project-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 25px 60px rgba(0, 247, 255, 0.2);
-        }
-
-        /* Individual Card Colors */
-        .project-card.card-1 {
-            border-color: #ff9900;
-        }
-        .project-card.card-1:hover {
-            box-shadow: 0 25px 60px rgba(255, 153, 0, 0.3);
-            border-color: #ffb347;
-        }
-
-        .project-card.card-2 {
-            border-color: #b013b0;
-        }
-        .project-card.card-2:hover {
-            box-shadow: 0 25px 60px rgba(176, 19, 176, 0.3);
-            border-color: #d11bd1;
-        }
-
-        .project-card.card-3 {
-            border-color: #00d9ff;
-        }
-        .project-card.card-3:hover {
-            box-shadow: 0 25px 60px rgba(0, 217, 255, 0.3);
-            border-color: #00f7ff;
-        }
-
-        .project-card.card-4 {
-            border-color: #00d084;
-        }
-        .project-card.card-4:hover {
-            box-shadow: 0 25px 60px rgba(0, 208, 132, 0.3);
-            border-color: #00ff99;
-        }
-
-        .project-card.card-5 {
-            border-color: #ff6b35;
-        }
-        .project-card.card-5:hover {
-            box-shadow: 0 25px 60px rgba(255, 107, 53, 0.3);
-            border-color: #ff8555;
-        }
-
-        .project-card.card-6 {
-            border-color: #d946ef;
-        }
-        .project-card.card-6:hover {
-            box-shadow: 0 25px 60px rgba(217, 70, 239, 0.3);
-            border-color: #f472b6;
-        }
-
-        .project-card.card-7 {
-            border-color: #00d9ff;
-        }
-        .project-card.card-7:hover {
-            box-shadow: 0 25px 60px rgba(0, 217, 255, 0.3);
-            border-color: #00f7ff;
-        }
-
-        .project-card.card-8 {
-            border-color: #ff006e;
-        }
-        .project-card.card-8:hover {
-            box-shadow: 0 25px 60px rgba(255, 0, 110, 0.3);
-            border-color: #ff1493;
-        }
-
-        .project-card.card-9 {
-            border-color: #00d9ff;
-        }
-        .project-card.card-9:hover {
-            box-shadow: 0 25px 60px rgba(0, 217, 255, 0.3);
-            border-color: #00f7ff;
-        }
-
-        /* PROJECT THUMB */
-        .project-thumb {
-            height: 200px;
-            background: linear-gradient(135deg, rgba(176, 19, 176, 0.2), rgba(0, 247, 255, 0.2));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-
-        .project-card:hover .project-thumb img {
-            transform: scale(1.05);
-        }
-
-        .project-thumb::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(0, 247, 255, 0.1) 0%, transparent 70%);
-            animation: pulse 4s infinite;
-            pointer-events: none;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.1); opacity: 0.3; }
-        }
-
-        /* PROJECT HEADER */
-        .project-info {
-            padding: 25px;
-        }
-
-        .project-category {
-            display: inline-block;
-            font-size: 0.75rem;
-            padding: 5px 12px;
-            background: rgba(176, 19, 176, 0.3);
-            border: 1px solid #b013b0;
-            border-radius: 15px;
-            color: #b013b0;
-            margin-bottom: 12px;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            font-weight: 600;
-            letter-spacing: 1px;
-        }
-
-        .project-card:hover .project-category {
-            background: rgba(176, 19, 176, 0.6);
-            box-shadow: 0 0 10px rgba(176, 19, 176, 0.4);
-        }
-
-        .project-title {
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            transition: all 0.3s ease;
-        }
-
-        .project-card:hover .project-title {
-            transform: translateX(5px);
-        }
-
-        .project-desc {
-            color: #a0a0d0;
-            font-size: 0.95rem;
-            margin-bottom: 18px;
-            line-height: 1.6;
-            transition: all 0.3s ease;
-        }
-
-        .project-card:hover .project-desc {
-            color: #00f7ff;
-        }
-
-        /* TECH BADGES */
-        .tech-badges {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.8rem;
-            padding: 5px 10px;
-            background: rgba(0, 247, 255, 0.1);
-            border: 1px solid #00f7ff;
-            border-radius: 10px;
-            color: #00f7ff;
-            transition: all 0.3s ease;
-        }
-
-        .badge:hover {
-            background: rgba(0, 247, 255, 0.3);
-            box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
-        }
-
-        /* VIEW PROJECT LINK */
-        .view-project {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: #ff006e;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            font-size: 0.95rem;
-        }
-
-        .view-project::after {
-            content: '→';
-            transition: transform 0.3s ease;
-        }
-
-        .view-project:hover {
-            color: #00f7ff;
-            transform: translateX(3px);
-        }
-
-        .view-project:hover::after {
-            transform: translateX(5px);
-        }
-
-        /* CTA SECTION */
-        .cta-section {
-            background: linear-gradient(135deg, rgba(176, 19, 176, 0.2), rgba(0, 247, 255, 0.1));
-            border: 2px solid rgba(176, 19, 176, 0.4);
-            border-radius: 15px;
-            padding: 50px 40px;
-            text-align: center;
-            margin-bottom: 40px;
-            transition: all 0.4s ease;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 30px;
-        }
-
-        .cta-section:hover {
-            border-color: #ff006e;
-            box-shadow: 0 0 30px rgba(255, 0, 110, 0.2);
-        }
-
-        .cta-text {
-            flex: 1;
-            min-width: 300px;
-            text-align: left;
-        }
-
-        .cta-text h3 {
-            font-size: 1.8rem;
-            margin-bottom: 8px;
-            color: #fff;
-        }
-
-        .cta-text p {
-            color: #a0a0d0;
-            font-size: 1rem;
-        }
-
-        .cta-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: linear-gradient(135deg, #ff006e, #b013b0);
-            color: white;
-            padding: 14px 32px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 8px 30px rgba(255, 0, 110, 0.3);
-            white-space: nowrap;
-        }
-
-        .cta-button::after {
-            content: '→';
-            transition: transform 0.3s ease;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 40px rgba(255, 0, 110, 0.5);
-        }
-
-        .cta-button:hover::after {
-            transform: translateX(5px);
-        }
-
-        /* FOOTER */
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: #666;
-            border-top: 1px solid rgba(176, 19, 176, 0.2);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            .main-title {
-                font-size: 2rem;
-            }
-
-            .nav-tabs {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .cta-section {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .cta-text {
-                text-align: center;
-            }
-        }
-
-        /* MODAL STYLES */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
-            animation: fadeIn 0.3s ease;
-            backdrop-filter: blur(5px);
-        }
-
-        .modal.active {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .modal-content {
-            position: relative;
-            max-width: 90%;
-            max-height: 90vh;
-            animation: slideIn 0.3s ease;
-        }
-
-        @keyframes slideIn {
-            from { 
-                transform: scale(0.8);
-                opacity: 0;
-            }
-            to { 
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        .modal-content img {
-            width: 100%;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 0 50px rgba(0, 247, 255, 0.5);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: -40px;
-            right: 0;
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: #00f7ff;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #00f7ff;
-            border-radius: 50%;
-        }
-
-        .modal-close:hover {
-            color: #ff006e;
-            border-color: #ff006e;
-            transform: rotate(90deg);
-            box-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
-        }
-
-        .project-thumb img {
-            cursor: pointer;
-        }
-
-        .project-thumb img:hover {
-            opacity: 0.9;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figma Design Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#0a0014 0%,#1a0a2e 50%,#0d0620 100%);min-height:100vh;color:#fff;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+
+/* HEADER */
+header{text-align:center;padding:60px 20px 40px;}
+.badge{display:inline-block;background:rgba(176,19,176,0.3);border:1px solid #b013b0;padding:8px 18px;border-radius:20px;font-size:0.8rem;color:#b013b0;margin-bottom:18px;letter-spacing:1px;text-transform:uppercase;}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-2px;margin-bottom:10px;}
+h1 span{background:linear-gradient(135deg,#ff006e,#00f7ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.subtitle{color:#a0a0d0;font-size:1rem;margin-bottom:10px;}
+
+/* NAV */
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:0 20px 50px;}
+.nav-btn{padding:9px 22px;border:2px solid rgba(176,19,176,0.4);background:rgba(176,19,176,0.15);color:#a0a0d0;border-radius:25px;cursor:pointer;font-size:0.85rem;font-weight:500;transition:all 0.3s;}
+.nav-btn:hover,.nav-btn.active{background:linear-gradient(135deg,#b013b0,#00f7ff);color:#fff;border-color:#b013b0;transform:translateY(-2px);box-shadow:0 5px 20px rgba(176,19,176,0.4);}
+
+/* GRID */
+.container{max-width:1300px;margin:0 auto;padding:0 20px 80px;}
+.section-title{font-size:1.6rem;font-weight:700;margin-bottom:30px;padding-left:5px;border-left:4px solid #b013b0;padding-left:15px;}
+.section-title span{color:#00f7ff;}
+.projects-section{margin-bottom:70px;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;}
+
+/* CARD */
+.card{background:linear-gradient(135deg,#1a1a3f,#0f0f2e);border-radius:16px;overflow:hidden;border:2px solid transparent;transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.35s;cursor:pointer;}
+.card:hover{transform:translateY(-12px);}
+
+.card.c-orange{border-color:#ff9900;} .card.c-orange:hover{box-shadow:0 20px 50px rgba(255,153,0,0.3);}
+.card.c-purple{border-color:#b013b0;} .card.c-purple:hover{box-shadow:0 20px 50px rgba(176,19,176,0.3);}
+.card.c-cyan{border-color:#00d9ff;}   .card.c-cyan:hover{box-shadow:0 20px 50px rgba(0,217,255,0.3);}
+.card.c-green{border-color:#00d084;}  .card.c-green:hover{box-shadow:0 20px 50px rgba(0,208,132,0.3);}
+.card.c-pink{border-color:#ff006e;}   .card.c-pink:hover{box-shadow:0 20px 50px rgba(255,0,110,0.3);}
+.card.c-red{border-color:#ff6b35;}    .card.c-red:hover{box-shadow:0 20px 50px rgba(255,107,53,0.3);}
+
+/* THUMB */
+.thumb{position:relative;height:200px;overflow:hidden;background:#0d0620;display:flex;align-items:center;justify-content:center;}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
+.card:hover .thumb img{transform:scale(1.06);}
+.thumb-count{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.2);padding:3px 10px;border-radius:12px;font-size:0.75rem;color:#ccc;}
+
+/* LIGHTBOX OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;}
+.overlay-title{font-size:1.2rem;font-weight:700;margin-bottom:15px;color:#00f7ff;}
+.overlay-img{max-height:80vh;max-width:90vw;border-radius:12px;object-fit:contain;box-shadow:0 0 60px rgba(0,247,255,0.2);}
+.overlay-nav{display:flex;gap:15px;margin-top:18px;align-items:center;}
+.overlay-btn{background:rgba(176,19,176,0.4);border:1px solid #b013b0;color:#fff;padding:10px 22px;border-radius:20px;cursor:pointer;font-size:0.9rem;transition:all 0.3s;}
+.overlay-btn:hover{background:#b013b0;}
+.overlay-close{position:fixed;top:20px;right:25px;font-size:2rem;cursor:pointer;color:#fff;line-height:1;z-index:1001;}
+.overlay-counter{color:#a0a0d0;font-size:0.85rem;}
+
+/* INFO */
+.info{padding:20px;}
+.cat{display:inline-block;font-size:0.7rem;padding:4px 10px;background:rgba(176,19,176,0.25);border:1px solid #b013b0;border-radius:12px;color:#b013b0;text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:10px;}
+.info h3{font-size:1.2rem;font-weight:700;margin-bottom:8px;}
+.info p{color:#a0a0d0;font-size:0.88rem;line-height:1.6;}
+.screens-count{margin-top:10px;font-size:0.8rem;color:#00f7ff;}
+
+/* FOOTER */
+footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(176,19,176,0.2);color:#a0a0d0;font-size:0.85rem;}
+footer span{color:#b013b0;}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr;}
+  .thumb{height:180px;}
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <!-- HEADER -->
-        <div class="header-top">
-            <div class="designer-badge">👨‍💻 UI/UX DESIGNER</div>
-            <h1 class="main-title">Figma Design <span>Portfolio</span></h1>
-            <p class="subtitle">Mobile App & Web Interface Design Projects</p>
+
+<header>
+  <div class="badge">✦ UI/UX Designer Portfolio</div>
+  <h1>My <span>Figma</span> Design Projects</h1>
+  <p class="subtitle">Mobile App & Web UI/UX Designs — Built with Figma</p>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="scrollTo('#all')">All Projects</button>
+  <button class="nav-btn" onclick="scrollTo('#mobile')">Mobile Apps</button>
+  <button class="nav-btn" onclick="scrollTo('#web')">Web UI</button>
+  <button class="nav-btn" onclick="scrollTo('#other')">Others</button>
+</nav>
+
+<div class="container">
+
+  <!-- MOBILE APPS -->
+  <div class="projects-section" id="mobile">
+    <h2 class="section-title">Mobile App <span>Designs</span></h2>
+    <div class="grid">
+
+      <!-- Burger App -->
+      <div class="card c-orange" onclick="openGallery('burger')">
+        <div class="thumb">
+          <img src="Figma Design Burger APP/Start Up.png" alt="Burger App">
+          <span class="thumb-count">25 screens</span>
         </div>
-
-        <!-- NAVIGATION -->
-        <div class="nav-tabs">
-            <div class="nav-tab">✨ All Projects</div>
-            <div class="nav-tab">📱 Mobile Apps</div>
-            <div class="nav-tab">🌐 Web Interfaces</div>
-            <div class="nav-tab">📊 Dashboards</div>
+        <div class="info">
+          <span class="cat">Food & Delivery</span>
+          <h3>Burger Ordering App</h3>
+          <p>Full food ordering flow — menu, cart, payment & order tracking.</p>
+          <div class="screens-count">📱 25 screens</div>
         </div>
+      </div>
 
-        <!-- PROJECTS GRID -->
-        <div class="projects-grid">
-            <!-- Project 1: Burger App -->
-            <div class="project-card card-1">
-                <div class="project-thumb">
-                    <img src="./Figma Design Burger APP/Menu 1.png" alt="Burger App">
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Mobile App</span>
-                    <h3 class="project-title">Burger App</h3>
-                    <p class="project-desc">A complete food ordering application design featuring home screens, menu navigation, order management, and payment flow.</p>
-                    <div class="tech-badges">
-                        <span class="badge">🎨 Figma</span>
-                        <span class="badge">⚡ Figam</span>
-                        <span class="badge">🔧 Prototype</span>
-                    </div>
-                    <a href="./Figma Design Burger APP" class="view-project">View Project</a>
-                </div>
-            </div>
-
-            <!-- Project 2: Capstone -->
-            <div class="project-card card-2">
-                <div class="project-thumb">
-                    <img src="./Figma Design Capstone/QUIZ 21.png" alt="Capstone Project">
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Web Design</span>
-                    <h3 class="project-title">Capstone Project</h3>
-                    <p class="project-desc">A comprehensive capstone design project showcasing complete UI/UX flows and interactions for a complex application.</p>
-                    <div class="tech-badges">
-                        <span class="badge">🎨 Figma</span>
-                        <span class="badge">⚡ Figam</span>
-                        <span class="badge">🔧 Prototype</span>
-                    </div>
-                    <a href="./Figma Design Capstone" class="view-project">View Project</a>
-                </div>
-            </div>
-
-            <!-- Project 3: G-Shock -->
-            <div class="project-card card-3">
-                <div class="project-thumb">
-                    <img src="./Figma Design Gshock/assets/HomeScreen.png" alt="G-Shock Store">
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Web Design</span>
-                    <h3 class="project-title">G-Shock Store</h3>
-                    <p class="project-desc">E-commerce design for G-Shock watch retail platform with product showcase and purchase flows.</p>
-                    <div class="tech-badges">
-                        <span class="badge">🎨 Figma</span>
-                        <span class="badge">⚡ Figam</span>
-                        <span class="badge">🔧 Prototype</span>
-                    </div>
-                    <a href="./Figma Design Gshock" class="view-project">View Project</a>
-                </div>
-            </div>
-
-            <!-- Project 4: Intern Program -->
-            <div class="project-card card-4">
-                <div class="project-thumb">
-                    <img src="./Figma Design Intern/HOME SCREEN.png" alt="Intern Program">
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Web Design</span>
-                    <h3 class="project-title">Intern Program</h3>
-                    <p class="project-desc">Design for an internship management platform with onboarding, task tracking, and communication features.</p>
-                    <div class="tech-badges">
-                        <span class="badge">🎨 Figma</span>
-                        <span class="badge">⚡ Figam</span>
-                        <span class="badge">🔧 Prototype</span>
-                    </div>
-                    <a href="./Figma Design Intern" class="view-project">View Project</a>
-                </div>
-            </div>
-
-            <!-- Project 5: Nike Store -->
-            <div class="project-card card-5">
-                <div class="project-thumb">
-                    <img src="./Figma Design Nike Store/NIKE.png" alt="Nike Store">
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Web Design</span>
-                    <h3 class="project-title">Nike Store</h3>
-                    <p class="project-desc">Modern e-commerce design for Nike shoe retail with product browsing, filtering, and checkout experience.</p>
-                    <div class="tech-badges">
-                        <span class="badge">🎨 Figma</span>
-                        <span class="badge">⚡ Figam</span>
-                        <span class="badge">🔧 Prototype</span>
-                    </div>
-                    <a href="./Figma Design Nike Store" class="view-project">View Project</a>
-                </div>
-            </div>
-
-            <!-- Project 6: PetPatrol -->
-            <div class="project-card card-6">
-                <div class="project-thumb">
-                    <img src="./Figma Design PetPatrol/🏠 Home Screen.png" alt="PetPatrol">
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Mobile App</span>
-                    <h3 class="project-title">PetPatrol</h3>
-                    <p class="project-desc">Pet care and management application featuring pet profiles, scheduling, health tracking, and emergency services.</p>
-                    <div class="tech-badges">
-                        <span class="badge">🎨 Figma</span>
-                        <span class="badge">⚡ Figam</span>
-                        <span class="badge">🔧 Prototype</span>
-                    </div>
-                    <a href="./Figma Design PetPatrol" class="view-project">View Project</a>
-                </div>
-            </div>
-
-            <!-- Project 7: UrdaGo -->
-            <div class="project-card card-7">
-                <div class="project-thumb">
-                    <img src="./Figma Design UrdaGo/5. Passenger Home.png" alt="UrdaGo">
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Mobile App</span>
-                    <h3 class="project-title">UrdaGo</h3>
-                    <p class="project-desc">Ride-sharing application design with driver/passenger interfaces, booking flow, and real-time tracking.</p>
-                    <div class="tech-badges">
-                        <span class="badge">🎨 Figma</span>
-                        <span class="badge">⚡ Figam</span>
-                        <span class="badge">🔧 Prototype</span>
-                    </div>
-                    <a href="./Figma Design UrdaGo" class="view-project">View Project</a>
-                </div>
-            </div>
-
-            <!-- Project 8: Victory Booking -->
-            <div class="project-card card-8">
-                <div class="project-thumb">
-                    <img src="./Figma Design Victory  Booking App/HOMEPAGE.png" alt="Victory Booking">
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Mobile App</span>
-                    <h3 class="project-title">Victory Booking</h3>
-                    <p class="project-desc">Event booking and ticketing application with venue selection, seat mapping, and payment integration.</p>
-                    <div class="tech-badges">
-                        <span class="badge">🎨 Figma</span>
-                        <span class="badge">⚡ Figam</span>
-                        <span class="badge">🔧 Prototype</span>
-                    </div>
-                    <a href="./Figma Design Victory  Booking App" class="view-project">View Project</a>
-                </div>
-            </div>
-
-            <!-- Project 9: Web UI Design -->
-            <div class="project-card card-9">
-                <div class="project-thumb">
-                    <img src="./Figma Design Web Random UI/Web.png" alt="Web UI Design">
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Web Design</span>
-                    <h3 class="project-title">Web UI Design</h3>
-                    <p class="project-desc">Collection of web interface designs and UI components for various web applications and services.</p>
-                    <div class="tech-badges">
-                        <span class="badge">🎨 Figma</span>
-                        <span class="badge">⚡ Figam</span>
-                        <span class="badge">🔧 Prototype</span>
-                    </div>
-                    <a href="./Figma Design Web Random UI" class="view-project">View Project</a>
-                </div>
-            </div>
+      <!-- Capstone -->
+      <div class="card c-purple" onclick="openGallery('capstone')">
+        <div class="thumb">
+          <img src="Figma Design Capstone/splash.png" alt="Capstone">
+          <span class="thumb-count">26 screens</span>
         </div>
-
-        <!-- CTA SECTION -->
-        <div class="cta-section">
-            <div class="cta-text">
-                <h3>Interested in working together?</h3>
-                <p>Let's create something amazing</p>
-            </div>
-            <a href="mailto:contact@example.com" class="cta-button">Get In Touch</a>
+        <div class="info">
+          <span class="cat">Education / AR</span>
+          <h3>AR Learning App (Capstone)</h3>
+          <p>Augmented reality quiz & video learning platform with onboarding flow.</p>
+          <div class="screens-count">📱 26 screens</div>
         </div>
+      </div>
 
-        <!-- FOOTER -->
-        <footer>
-            <p>&copy; 2024-2026 Figma Design Portfolio. All designs reserved.</p>
-        </footer>
+      <!-- G-Shock -->
+      <div class="card c-cyan" onclick="openGallery('gshock')">
+        <div class="thumb">
+          <img src="Figma Design Gshock/assets/HomeScreen.png" alt="G-Shock">
+          <span class="thumb-count">16 screens</span>
+        </div>
+        <div class="info">
+          <span class="cat">E-Commerce</span>
+          <h3>G-Shock Store App</h3>
+          <p>Watch e-commerce app with cart, favorites, search & PayPal checkout.</p>
+          <div class="screens-count">📱 16 screens</div>
+        </div>
+      </div>
+
+      <!-- Intern App -->
+      <div class="card c-green" onclick="openGallery('intern')">
+        <div class="thumb">
+          <img src="Figma Design Intern/HOME SCREEN.png" alt="Intern App">
+          <span class="thumb-count">26 screens</span>
+        </div>
+        <div class="info">
+          <span class="cat">Social / Productivity</span>
+          <h3>Intern Social App</h3>
+          <p>Onboarding, registration, feed, documents, chatbot & upload flows.</p>
+          <div class="screens-count">📱 26 screens</div>
+        </div>
+      </div>
+
+      <!-- Nike Store -->
+      <div class="card c-pink" onclick="openGallery('nike')">
+        <div class="thumb">
+          <img src="Figma Design Nike Store/NIKE.png" alt="Nike Store">
+          <span class="thumb-count">5 screens</span>
+        </div>
+        <div class="info">
+          <span class="cat">E-Commerce</span>
+          <h3>Nike Store App</h3>
+          <p>Minimal sneaker store UI with product preview screens.</p>
+          <div class="screens-count">📱 5 screens</div>
+        </div>
+      </div>
+
+      <!-- PetPatrol -->
+      <div class="card c-red" onclick="openGallery('petpatrol')">
+        <div class="thumb">
+          <img src="Figma Design PetPatrol/🏠 Home Screen.png" alt="PetPatrol">
+          <span class="thumb-count">9 screens</span>
+        </div>
+        <div class="info">
+          <span class="cat">Pet / E-Commerce</span>
+          <h3>PetPatrol App</h3>
+          <p>Pet supply store with wishlist, cart, checkout & order success flow.</p>
+          <div class="screens-count">📱 9 screens</div>
+        </div>
+      </div>
+
+      <!-- UrdaGo -->
+      <div class="card c-cyan" onclick="openGallery('urdago')">
+        <div class="thumb">
+          <img src="Figma Design UrdaGo/1. Splash Screen.png" alt="UrdaGo">
+          <span class="thumb-count">6 screens</span>
+        </div>
+        <div class="info">
+          <span class="cat">Ride Booking</span>
+          <h3>UrdaGo Ride App</h3>
+          <p>Ride-hailing app with onboarding, transparent fare & passenger home.</p>
+          <div class="screens-count">📱 6 screens</div>
+        </div>
+      </div>
+
+      <!-- Victory Booking -->
+      <div class="card c-orange" onclick="openGallery('victory')">
+        <div class="thumb">
+          <img src="Figma Design Victory  Booking App/HOMEPAGE.png" alt="Victory Booking">
+          <span class="thumb-count">5 screens</span>
+        </div>
+        <div class="info">
+          <span class="cat">Travel / Booking</span>
+          <h3>Victory Booking App</h3>
+          <p>Bus/travel booking app with login, homepage & passenger count screens.</p>
+          <div class="screens-count">📱 5 screens</div>
+        </div>
+      </div>
+
+      <!-- Inventra -->
+      <div class="card c-purple" onclick="openGallery('inventra')">
+        <div class="thumb">
+          <img src="Figma Inventra APP/a1.jpg" alt="Inventra">
+          <span class="thumb-count">5 screens</span>
+        </div>
+        <div class="info">
+          <span class="cat">Inventory</span>
+          <h3>Inventra App</h3>
+          <p>Inventory management mobile app UI design.</p>
+          <div class="screens-count">📱 5 screens</div>
+        </div>
+      </div>
+
     </div>
+  </div>
 
-    <!-- IMAGE MODAL -->
-    <div id="imageModal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close">&times;</span>
-            <img id="modalImage" src="" alt="Full view">
+  <!-- WEB UI -->
+  <div class="projects-section" id="web">
+    <h2 class="section-title">Web UI <span>Designs</span></h2>
+    <div class="grid">
+
+      <div class="card c-pink" onclick="openGallery('webui')">
+        <div class="thumb">
+          <img src="Figma Design Web Random UI/Web.png" alt="Web UI">
+          <span class="thumb-count">30+ screens</span>
         </div>
+        <div class="info">
+          <span class="cat">Web Design</span>
+          <h3>Random Web UI Collection</h3>
+          <p>Various web UI explorations — burger site, dashboards, landing pages & more.</p>
+          <div class="screens-count">🖥️ 30+ screens</div>
+        </div>
+      </div>
+
     </div>
+  </div>
 
-    <script>
-        const modal = document.getElementById('imageModal');
-        const modalImage = document.getElementById('modalImage');
-        const modalClose = document.querySelector('.modal-close');
-        const projectImages = document.querySelectorAll('.project-thumb img');
+</div>
 
-        // Open modal on image click
-        projectImages.forEach(img => {
-            img.addEventListener('click', function() {
-                modal.classList.add('active');
-                modalImage.src = this.src;
-                document.body.style.overflow = 'hidden';
-            });
-        });
+<!-- LIGHTBOX -->
+<div class="overlay" id="overlay">
+  <span class="overlay-close" onclick="closeGallery()">✕</span>
+  <div class="overlay-title" id="overlay-title"></div>
+  <img class="overlay-img" id="overlay-img" src="" alt="">
+  <div class="overlay-nav">
+    <button class="overlay-btn" onclick="prevImg()">← Prev</button>
+    <span class="overlay-counter" id="overlay-counter"></span>
+    <button class="overlay-btn" onclick="nextImg()">Next →</button>
+  </div>
+</div>
 
-        // Close modal on close button click
-        modalClose.addEventListener('click', function() {
-            modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        });
+<footer>
+  <p>Designed with ❤️ using <span>Figma</span> · UI/UX Portfolio</p>
+</footer>
 
-        // Close modal on background click
-        modal.addEventListener('click', function(e) {
-            if (e.target === modal) {
-                modal.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            }
-        });
+<script>
+const galleries = {
+  burger: {
+    title: 'Burger Ordering App',
+    imgs: [
+      'Figma Design Burger APP/Start Up.png',
+      'Figma Design Burger APP/Start Up 2.png',
+      'Figma Design Burger APP/Start Up 3.png',
+      'Figma Design Burger APP/Menu 1.png',
+      'Figma Design Burger APP/Menu 2.png',
+      'Figma Design Burger APP/Menu 2 (1).png',
+      'Figma Design Burger APP/Menu 3.png',
+      'Figma Design Burger APP/ORDER 1.png',
+      'Figma Design Burger APP/ORDER 1 (1).png',
+      'Figma Design Burger APP/ORDER 2.png',
+      'Figma Design Burger APP/ORDER 3.png',
+      'Figma Design Burger APP/ORDER 4.png',
+      'Figma Design Burger APP/ORDER5.png',
+      'Figma Design Burger APP/ORDER 6.png',
+      'Figma Design Burger APP/ORDER 7.png',
+      'Figma Design Burger APP/ORDER 8.png',
+      'Figma Design Burger APP/ORDER 9.png',
+      'Figma Design Burger APP/ORDER 10.png',
+      'Figma Design Burger APP/ORDER 11.png',
+      'Figma Design Burger APP/ORDER 12.png',
+      'Figma Design Burger APP/ORDER 13.png',
+      'Figma Design Burger APP/PAYMENT.png',
+      'Figma Design Burger APP/PAYMENT DONE.png',
+      'Figma Design Burger APP/TRACK ORDER.png',
+      'Figma Design Burger APP/TRACKER ORDER 2.png'
+    ]
+  },
+  capstone: {
+    title: 'AR Learning App (Capstone)',
+    imgs: [
+      'Figma Design Capstone/splash.png',
+      'Figma Design Capstone/Loading.png',
+      'Figma Design Capstone/Login.png',
+      'Figma Design Capstone/Register.png',
+      'Figma Design Capstone/AR HOME.png',
+      'Figma Design Capstone/Notif.png',
+      'Figma Design Capstone/Video Selection.png',
+      'Figma Design Capstone/Video 1.png',
+      'Figma Design Capstone/Video 2.png',
+      'Figma Design Capstone/Video 3.png',
+      'Figma Design Capstone/Video 4.png',
+      'Figma Design Capstone/Quiz Select.png',
+      'Figma Design Capstone/Quiz Select 2.png',
+      'Figma Design Capstone/Q1.png',
+      'Figma Design Capstone/QUIZ 21.png',
+      'Figma Design Capstone/QUIZ 22.png',
+      'Figma Design Capstone/QUIZ 23.png',
+      'Figma Design Capstone/QUIZ 24.png',
+      'Figma Design Capstone/QUIZ 25.png',
+      'Figma Design Capstone/QUIZ 26.png',
+      'Figma Design Capstone/QUIZ 27.png',
+      'Figma Design Capstone/QUIZ 28.png',
+      'Figma Design Capstone/QUIZ 29.png',
+      'Figma Design Capstone/QUIZ 30.png',
+      'Figma Design Capstone/quizdone 1.png'
+    ]
+  },
+  gshock: {
+    title: 'G-Shock Store App',
+    imgs: [
+      'Figma Design Gshock/assets/HomeScreen.png',
+      'Figma Design Gshock/assets/LOG IN.png',
+      'Figma Design Gshock/assets/SEARCH BAR.png',
+      'Figma Design Gshock/assets/TOGGLE MENU.png',
+      'Figma Design Gshock/assets/FAVORITE.png',
+      'Figma Design Gshock/assets/AddtoCART1.png',
+      'Figma Design Gshock/assets/G-SHOCK CART2.png',
+      'Figma Design Gshock/assets/G-SHOCK CART3.png',
+      'Figma Design Gshock/assets/G-SHOCK CART4.png',
+      'Figma Design Gshock/assets/G-SHOCK CART5.png',
+      'Figma Design Gshock/assets/G-SHOCK CART6.png',
+      'Figma Design Gshock/assets/PAYPAL.png',
+      'Figma Design Gshock/assets/COTACT.png',
+      'Figma Design Gshock/assets/COTACT (1).png',
+      'Figma Design Gshock/assets/COTACT (2).png',
+      'Figma Design Gshock/assets/COTACT (3).png',
+      'Figma Design Gshock/assets/COTACT (4).png',
+      'Figma Design Gshock/assets/COTACT (5).png',
+      'Figma Design Gshock/assets/COTACT (6).png'
+    ]
+  },
+  intern: {
+    title: 'Intern Social App',
+    imgs: [
+      'Figma Design Intern/ON BOARDING.png',
+      'Figma Design Intern/ON BOARDING 2.png',
+      'Figma Design Intern/ON BOARDING 3.png',
+      'Figma Design Intern/LOGIN.png',
+      'Figma Design Intern/REGISTER FLOW 2.png',
+      'Figma Design Intern/REGISTER FLOW 3.png',
+      'Figma Design Intern/REGISTER FLOW  4.png',
+      'Figma Design Intern/REGISTER FLOW 8.png',
+      'Figma Design Intern/REGISTER CATEGORY.png',
+      'Figma Design Intern/REGISTER CATEGORY (1).png',
+      'Figma Design Intern/REGISTER CATEGORY (2).png',
+      'Figma Design Intern/Done Register.png',
+      'Figma Design Intern/HOME SCREEN.png',
+      'Figma Design Intern/HOME.png',
+      'Figma Design Intern/FEED.png',
+      'Figma Design Intern/Board.png',
+      'Figma Design Intern/DOCS.png',
+      'Figma Design Intern/DOCUMENTS.png',
+      'Figma Design Intern/MENU BAR.png',
+      'Figma Design Intern/MENU UPLOAD.png',
+      'Figma Design Intern/Post Upload.png',
+      'Figma Design Intern/TAKE PHOTO.png',
+      'Figma Design Intern/UPLOAD VERIFY.png',
+      'Figma Design Intern/Component Bot.png',
+      'Figma Design Intern/Component Chat  bot.png',
+      'Figma Design Intern/MENU BOT SET.png'
+    ]
+  },
+  nike: {
+    title: 'Nike Store App',
+    imgs: [
+      'Figma Design Nike Store/NIKE.png',
+      'Figma Design Nike Store/Preview Shoes 1.png',
+      'Figma Design Nike Store/Preview Shoes 2.png',
+      'Figma Design Nike Store/Preview Shoes 3.png',
+      'Figma Design Nike Store/Preview Shoes 4.png'
+    ]
+  },
+  petpatrol: {
+    title: 'PetPatrol App',
+    imgs: [
+      'Figma Design PetPatrol/🏠 Home Screen.png',
+      'Figma Design PetPatrol/🏷️ Categories.png',
+      'Figma Design PetPatrol/📦 Product Detail.png',
+      'Figma Design PetPatrol/❤️ Wishlist.png',
+      'Figma Design PetPatrol/🛒 Cart.png',
+      'Figma Design PetPatrol/💳 Checkout.png',
+      'Figma Design PetPatrol/✅ Order Success.png',
+      'Figma Design PetPatrol/👤 Profile.png',
+      'Figma Design PetPatrol/💬 Support.png'
+    ]
+  },
+  urdago: {
+    title: 'UrdaGo Ride App',
+    imgs: [
+      'Figma Design UrdaGo/1. Splash Screen.png',
+      'Figma Design UrdaGo/2. Onboarding – Book a Ride.png',
+      'Figma Design UrdaGo/3. Onboarding – Transparent Fare.png',
+      'Figma Design UrdaGo/4. Login Screen.png',
+      'Figma Design UrdaGo/5. Passenger Home.png',
+      'Figma Design UrdaGo/SS.png'
+    ]
+  },
+  victory: {
+    title: 'Victory Booking App',
+    imgs: [
+      'Figma Design Victory  Booking App/HOMEPAGE.png',
+      'Figma Design Victory  Booking App/LOGIN.png',
+      'Figma Design Victory  Booking App/BOOKING PLACE.png',
+      'Figma Design Victory  Booking App/PASSENGERS COUNT.png',
+      'Figma Design Victory  Booking App/MENU BAR.png'
+    ]
+  },
+  inventra: {
+    title: 'Inventra App',
+    imgs: [
+      'Figma Inventra APP/a1.jpg',
+      'Figma Inventra APP/a2.jpg',
+      'Figma Inventra APP/a3.jpg',
+      'Figma Inventra APP/a4.jpg',
+      'Figma Inventra APP/a5.jpg'
+    ]
+  },
+  webui: {
+    title: 'Web UI Collection',
+    imgs: [
+      'Figma Design Web Random UI/Web.png',
+      'Figma Design Web Random UI/web1.png',
+      'Figma Design Web Random UI/web2.png',
+      'Figma Design Web Random UI/Burger webpage.png',
+      'Figma Design Web Random UI/Burger webpage 1.png',
+      'Figma Design Web Random UI/Burger About section.png',
+      'Figma Design Web Random UI/Burger About section 1.png',
+      'Figma Design Web Random UI/Burger About section 11.png',
+      'Figma Design Web Random UI/Frame 2.png',
+      'Figma Design Web Random UI/1.png',
+      'Figma Design Web Random UI/h1.png',
+      'Figma Design Web Random UI/H2.png',
+      'Figma Design Web Random UI/H3.png',
+      'Figma Design Web Random UI/H4.png',
+      'Figma Design Web Random UI/H5.png',
+      'Figma Design Web Random UI/H6.png',
+      'Figma Design Web Random UI/H7.png',
+      'Figma Design Web Random UI/H8.png',
+      'Figma Design Web Random UI/H9.png',
+      'Figma Design Web Random UI/H10.png',
+      'Figma Design Web Random UI/H11.png',
+      'Figma Design Web Random UI/H12.png',
+      'Figma Design Web Random UI/H13.png',
+      'Figma Design Web Random UI/H14.png',
+      'Figma Design Web Random UI/H15.png',
+      'Figma Design Web Random UI/s1 1.png',
+      'Figma Design Web Random UI/s2 1.png',
+      'Figma Design Web Random UI/s3 1.png',
+      'Figma Design Web Random UI/s4 1.png',
+      'Figma Design Web Random UI/s5 1.png',
+      'Figma Design Web Random UI/W2 1.png',
+      'Figma Design Web Random UI/W3 1.png',
+      'Figma Design Web Random UI/w4 1.png',
+      'Figma Design Web Random UI/w5 1.png',
+      'Figma Design Web Random UI/w6 1.png',
+      'Figma Design Web Random UI/b45 1.png',
+      'Figma Design Web Random UI/SS3.png',
+      'Figma Design Web Random UI/SS4.png',
+      'Figma Design Web Random UI/img1.png',
+      'Figma Design Web Random UI/hd.png',
+      'Figma Design Web Random UI/hd (1).png'
+    ]
+  }
+};
 
-        // Close modal on Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && modal.classList.contains('active')) {
-                modal.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            }
-        });
-    </script>
+let current = { key: '', idx: 0 };
+
+function openGallery(key) {
+  current = { key, idx: 0 };
+  showImg();
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeGallery() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function showImg() {
+  const g = galleries[current.key];
+  document.getElementById('overlay-title').textContent = g.title;
+  document.getElementById('overlay-img').src = g.imgs[current.idx];
+  document.getElementById('overlay-counter').textContent = (current.idx + 1) + ' / ' + g.imgs.length;
+}
+
+function nextImg() {
+  const g = galleries[current.key];
+  current.idx = (current.idx + 1) % g.imgs.length;
+  showImg();
+}
+
+function prevImg() {
+  const g = galleries[current.key];
+  current.idx = (current.idx - 1 + g.imgs.length) % g.imgs.length;
+  showImg();
+}
+
+document.getElementById('overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeGallery();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (!document.getElementById('overlay').classList.contains('open')) return;
+  if (e.key === 'ArrowRight') nextImg();
+  if (e.key === 'ArrowLeft') prevImg();
+  if (e.key === 'Escape') closeGallery();
+});
+
+function scrollTo(id) {
+  document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+}
+</script>
 </body>
 </html>
